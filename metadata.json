@@ -1,0 +1,8 @@
+{
+  "name": "Traditional Medicine Practitioner Registration & ID Management System",
+  "description": "National web-based management system for registering traditional medicine practitioners, generating QR ID cards, tracking payments, and public verification.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
