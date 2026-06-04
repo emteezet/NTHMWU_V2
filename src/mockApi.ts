@@ -81,10 +81,7 @@ const initialPractitioners: Practitioner[] = [
     state: "Kaduna",
     lga: "Zaria",
     residentialAddress: "No. 12 Unguwan Shanu, Zaria",
-    practiceName: "Dogara Herbal Healing Home",
-    specialty: "Herbal Therapist",
-    practiceAddress: "Zaria-Kano Expressway, Kaduna State",
-    yearsOfExperience: 22,
+    rank: "Herbal Therapist",
     passportPhoto: "", 
     amountPaid: 25000,
     paymentReference: "PAY-NTH-KD-88746",
@@ -110,10 +107,7 @@ const initialPractitioners: Practitioner[] = [
     state: "Lagos",
     lga: "Ikeja",
     residentialAddress: "14, Allen Avenue, Ikeja",
-    practiceName: "Ewe Nla Traditional Maternity Clinic",
-    specialty: "Traditional Birth Attendant",
-    practiceAddress: "40 Oregun Road, Ikeja, Lagos State",
-    yearsOfExperience: 15,
+    rank: "Traditional Birth Attendant",
     passportPhoto: "",
     amountPaid: 25000,
     paymentReference: "PAY-NTH-LA-10123",
@@ -450,7 +444,7 @@ async function handleMockRequest(method: string, pathname: string, searchParams:
     const { 
       firstName, surname, gender, dob, phone, email, 
       state, lga, residentialAddress, 
-      practiceName, specialty, practiceAddress, yearsOfExperience, 
+      rank,
       passportPhoto, nationalId, certificate,
       paymentMethod, paymentReference, amountPaid,
       authUser
@@ -482,10 +476,7 @@ async function handleMockRequest(method: string, pathname: string, searchParams:
       state,
       lga,
       residentialAddress,
-      practiceName,
-      specialty,
-      practiceAddress,
-      yearsOfExperience: Number(yearsOfExperience) || 0,
+      rank: rank || "Traditional Healer",
       passportPhoto,
       nationalId: nationalId || "",
       certificate: certificate || "",
@@ -553,7 +544,7 @@ async function handleMockRequest(method: string, pathname: string, searchParams:
     const { 
       firstName, surname, gender, dob, phone, email, 
       state, lga, residentialAddress, 
-      practiceName, specialty, practiceAddress, yearsOfExperience, 
+      rank, 
       passportPhoto, nationalId, certificate, status,
       authUser 
     } = body;
@@ -567,10 +558,7 @@ async function handleMockRequest(method: string, pathname: string, searchParams:
     current.state = state || current.state;
     current.lga = lga || current.lga;
     current.residentialAddress = residentialAddress || current.residentialAddress;
-    current.practiceName = practiceName || current.practiceName;
-    current.specialty = specialty || current.specialty;
-    current.practiceAddress = practiceAddress || current.practiceAddress;
-    current.yearsOfExperience = yearsOfExperience !== undefined ? Number(yearsOfExperience) : current.yearsOfExperience;
+    current.rank = rank || current.rank;
     current.passportPhoto = passportPhoto || current.passportPhoto;
     current.nationalId = nationalId || current.nationalId;
     current.certificate = certificate || current.certificate;

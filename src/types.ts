@@ -43,10 +43,7 @@ export interface Practitioner {
   state: string; // Nigerian State
   lga: string;   // Nigerian LGA
   residentialAddress: string;
-  practiceName: string;
-  specialty: string; // e.g., Herbal therapist, Bone setter, Traditional Birth Attendant
-  practiceAddress: string;
-  yearsOfExperience: number;
+  rank: string; // User-defined rank or title
   passportPhoto: string; // Base64 or URL
   nationalId?: string;   // Optional base64 or status
   certificate?: string;  // Optional base64 or status

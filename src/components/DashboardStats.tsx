@@ -780,7 +780,7 @@ export function DashboardStats({ onSelectRegNum }: DashboardStatsProps) {
                       <tr className="bg-slate-50 border-b border-slate-250 text-[10px] uppercase font-bold text-slate-500 tracking-wider">
                         <th className="py-3 px-4 w-12 text-center">No.</th>
                         <th className="py-3 px-4">Practitioner Details</th>
-                        <th className="py-3 px-4">Specialty / Practice Union</th>
+                        <th className="py-3 px-4">Rank / Title</th>
                         <th className="py-3 px-4">Receipt Info</th>
                         <th className="py-3 px-4 text-center">Status</th>
                       </tr>
@@ -828,8 +828,7 @@ export function DashboardStats({ onSelectRegNum }: DashboardStatsProps) {
                               </div>
                             </td>
                             <td className="py-3 px-4">
-                              <p className="font-semibold text-slate-800">{p.practiceName || "Private Practice"}</p>
-                              <p className="text-[10px] text-slate-500 font-mono mt-0.5">{p.specialty || "Traditional Medic"}</p>
+                              <p className="font-semibold text-slate-800">{p.rank || "Traditional Medic"}</p>
                               <span className="text-[9px] text-slate-400 font-semibold block mt-1 uppercase tracking-wide bg-slate-100 w-fit px-1.5 py-0.5 rounded-sm">{p.lga} LGA</span>
                             </td>
                             <td className="py-3 px-4 font-mono">

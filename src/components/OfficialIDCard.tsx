@@ -65,20 +65,7 @@ export function OfficialIDCard({ practitioner, onRefresh }: OfficialIDCardProps)
 
   const verifyUrl = `${window.location.origin}/verify/${practitioner.registrationNumber}`;
 
-  // Use appropriate Hausa traditional title mapping depending on the specialty 
-  const getRankTitle = (specialty: string, state: string) => {
-    const spec = specialty.toUpperCase();
-    const st = state.toUpperCase();
-    if (spec.includes("BONE SETTER") || spec.includes("BONESETTER")) {
-      return `SARKIN DORO ${st} STATE`;
-    }
-    if (spec.includes("OBSTETRIC") || spec.includes("BIRTH") || spec.includes("MIDWIFE") || spec.includes("ATTENDANT")) {
-      return `SARKIN UNGUWARZOMA ${st} STATE`;
-    }
-    return `SARKIN BORI ${st} STATE`; // Traditional title fallback representing traditional healing authority
-  };
-
-  const displayRank = getRankTitle(practitioner.specialty, practitioner.state);
+  const displayRank = practitioner.rank ? practitioner.rank.toUpperCase() : "TRADITIONAL HEALER";
 
   // Format Expiry Date to look matching the official card: "Apr 19, 2028"
   const formatExpiryDate = (dateStr: string) => {
@@ -161,6 +148,11 @@ export function OfficialIDCard({ practitioner, onRefresh }: OfficialIDCardProps)
             @media print {
               .no-print-container { display: none; }
               body { padding: 0; background-color: transparent; }
+              * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                color-adjust: exact !important;
+              }
             }
             .cards-layout {
               display: flex;

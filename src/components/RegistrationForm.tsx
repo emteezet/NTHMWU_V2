@@ -34,11 +34,8 @@ export function RegistrationForm({ currentUser, onSuccess, systemFee }: Registra
   const [lgaValue, setLgaValue] = useState("");
   const [residentialAddress, setResidentialAddress] = useState("");
 
-  // Step 2: Professional Info
-  const [practiceName, setPracticeName] = useState("");
-  const [specialty, setSpecialty] = useState("Traditional Healer");
-  const [practiceAddress, setPracticeAddress] = useState("");
-  const [yearsOfExperience, setYearsOfExperience] = useState<number>(3);
+  // Rank
+  const [rank, setRank] = useState("Traditional Healer");
 
   // Step 3: Uploads & Images (using Base64 values)
   const [passportPhoto, setPassportPhoto] = useState<string>("");
@@ -104,18 +101,12 @@ export function RegistrationForm({ currentUser, onSuccess, systemFee }: Registra
       }
     }
     if (step === 2) {
-      if (!practiceName.trim() || !practiceAddress.trim()) {
-        setErrorMessage("Please fill in healthcare practice name and practice location address.");
-        return;
-      }
-    }
-    if (step === 3) {
       if (!passportPhoto) {
         setErrorMessage("Upload of a high quality Passport Photograph is strictly required for printable membership credentials.");
         return;
       }
     }
-    if (step === 4) {
+    if (step === 3) {
       if (!paymentReference.trim()) {
         setErrorMessage("Payment verification requires a valid Transaction Slip reference ID.");
         return;
@@ -152,10 +143,7 @@ export function RegistrationForm({ currentUser, onSuccess, systemFee }: Registra
           state: stateName,
           lga: lgaValue,
           residentialAddress,
-          practiceName,
-          specialty,
-          practiceAddress,
-          yearsOfExperience,
+          rank,
           passportPhoto,
           nationalId,
           certificate,
@@ -213,10 +201,9 @@ export function RegistrationForm({ currentUser, onSuccess, systemFee }: Registra
         <div className="grid grid-cols-5 gap-2 mt-6" id="wizard-step-progress-row">
           {[
             { stepNum: 1, label: "Personal", icon: UserCheck },
-            { stepNum: 2, label: "Professional", icon: FileText },
-            { stepNum: 3, label: "Documents", icon: Camera },
-            { stepNum: 4, label: "Receipt/Fees", icon: CreditCard },
-            { stepNum: 5, label: "Verification", icon: CheckCircle }
+            { stepNum: 2, label: "Documents", icon: Camera },
+            { stepNum: 3, label: "Receipt/Fees", icon: CreditCard },
+            { stepNum: 4, label: "Verification", icon: CheckCircle }
           ].map((item) => (
             <div 
               key={item.stepNum} 
@@ -361,69 +348,38 @@ export function RegistrationForm({ currentUser, onSuccess, systemFee }: Registra
               </div>
             </div>
 
-            <div>
-              <label className="block text-xs font-semibold text-slate-600 mb-1.5" id="lbl-resaddress">Residential Address <span className="text-rose-500">*</span></label>
-              <textarea 
-                value={residentialAddress}
-                onChange={(e) => setResidentialAddress(e.target.value)}
-                placeholder="No. 12 Unguwan Shanu, Kaduna, Nigeria"
-                className="w-full border border-slate-300 rounded-lg p-2 text-sm focus:ring-2 focus:ring-[#008751] outline-none min-h-[80px]"
-                required
-              />
-            </div>
-          </div>
-        )}
-
-        {/* STEP 2: Professional Information */}
-        {step === 2 && (
-          <div className="space-y-6" id="form-step-2">
-            <h3 className="text-base font-display font-semibold text-slate-900 border-b border-slate-100 pb-2">Step 2: Healthcare Practice & Experience</h3>
-            
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-600 mb-1.5" id="lbl-practice">Healthcare Practice Name <span className="text-rose-500">*</span></label>
+                <label className="block text-xs font-semibold text-slate-600 mb-1.5" id="lbl-resaddress">Residential Address <span className="text-rose-500">*</span></label>
+                <textarea 
+                  value={residentialAddress}
+                  onChange={(e) => setResidentialAddress(e.target.value)}
+                  placeholder="No. 12 Unguwan Shanu, Kaduna, Nigeria"
+                  className="w-full border border-slate-300 rounded-lg p-2 text-sm focus:ring-2 focus:ring-[#008751] outline-none min-h-[80px]"
+                  required
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-slate-600 mb-1.5" id="lbl-rank">Title / Rank <span className="text-rose-500">*</span></label>
                 <input 
                   type="text" 
-                  value={practiceName}
-                  onChange={(e) => setPracticeName(e.target.value)}
-                  placeholder="e.g. Dogara Herbal Healing Home"
+                  value={rank}
+                  onChange={(e) => setRank(e.target.value)}
+                  placeholder="e.g. Traditional Healer"
                   className="w-full border border-slate-300 rounded-lg p-2 text-sm focus:ring-2 focus:ring-[#008751] outline-none"
                   required
                 />
               </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-slate-600 mb-1.5" id="lbl-years">Years of Experience <span className="text-rose-500">*</span></label>
-                <input 
-                  type="number" 
-                  value={yearsOfExperience}
-                  onChange={(e) => setYearsOfExperience(Number(e.target.value))}
-                  min="1"
-                  max="100"
-                  className="w-full border border-slate-300 rounded-lg p-2 text-sm focus:ring-2 focus:ring-[#008751] outline-none"
-                  required
-                />
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-xs font-semibold text-slate-600 mb-1.5" id="lbl-practiceadd">Practice Address / Physical Base Location <span className="text-rose-500">*</span></label>
-              <textarea 
-                value={practiceAddress}
-                onChange={(e) => setPracticeAddress(e.target.value)}
-                placeholder="Clinic compound/consultation complex address"
-                className="w-full border border-slate-300 rounded-lg p-2 text-sm focus:ring-2 focus:ring-[#008751] outline-none min-h-[80px]"
-                required
-              />
             </div>
           </div>
         )}
 
-        {/* STEP 3: Uploads */}
-        {step === 3 && (
-          <div className="space-y-6" id="form-step-3">
+
+        {/* STEP 2: Uploads */}
+        {step === 2 && (
+          <div className="space-y-6" id="form-step-2">
             <div>
-              <h3 className="text-base font-display font-semibold text-slate-900" id="uploads-step-title">Step 3: Upload Portrait Photo & Credentials</h3>
+              <h3 className="text-base font-display font-semibold text-slate-900" id="uploads-step-title">Step 2: Upload Portrait Photo & Credentials</h3>
               <p className="text-xs text-slate-500 mt-1">Provide a portrait photo showing your full face with clean illumination. It will be printed directly on the CR80 PVC card credentials.</p>
             </div>
 
@@ -509,10 +465,10 @@ export function RegistrationForm({ currentUser, onSuccess, systemFee }: Registra
           </div>
         )}
 
-        {/* STEP 4: Payment Information */}
-        {step === 4 && (
-          <div className="space-y-6" id="form-step-4">
-            <h3 className="text-base font-display font-semibold text-slate-900 border-b border-slate-100 pb-2">Step 4: Union Membership Dues Receipt</h3>
+        {/* STEP 3: Payment Information */}
+        {step === 3 && (
+          <div className="space-y-6" id="form-step-3">
+            <h3 className="text-base font-display font-semibold text-slate-900 border-b border-slate-100 pb-2">Step 3: Union Membership Dues Receipt</h3>
             
             <div className="bg-[#0B1E36] p-5 rounded-xl text-white flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
               <div className="flex items-center gap-3">
@@ -574,10 +530,10 @@ export function RegistrationForm({ currentUser, onSuccess, systemFee }: Registra
           </div>
         )}
 
-        {/* STEP 5: Confirmation */}
-        {step === 5 && (
-          <div className="space-y-6" id="form-step-5">
-            <h3 className="text-base font-display font-semibold text-slate-900 border-b border-slate-100 pb-2">Step 5: Information Accuracy Confirmation</h3>
+        {/* STEP 4: Confirmation */}
+        {step === 4 && (
+          <div className="space-y-6" id="form-step-4">
+            <h3 className="text-base font-display font-semibold text-slate-900 border-b border-slate-100 pb-2">Step 4: Information Accuracy Confirmation</h3>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 bg-slate-50 p-5 rounded-2xl border border-slate-200 text-xs">
               
@@ -588,17 +544,15 @@ export function RegistrationForm({ currentUser, onSuccess, systemFee }: Registra
                   <p><strong>Birth Date:</strong> {dob}</p>
                   <p><strong>Gender / Tel:</strong> {gender} / {phone}</p>
                   <p><strong>Email:</strong> {email || "No Email Registered"}</p>
+                  <p><strong>Rank:</strong> {rank}</p>
                   <p><strong>Geography:</strong> {stateName} State, {lgaValue} LGA</p>
                   <p><strong>Resident Location:</strong> {residentialAddress}</p>
                 </div>
               </div>
 
               <div className="space-y-3 border-t md:border-t-0 md:border-l border-slate-200 pt-3 md:pt-0 md:pl-6">
-                <h4 className="font-bold text-slate-800 uppercase tracking-wider text-[10px] text-[#1E3A8A]">Professional Specialty</h4>
+                <h4 className="font-bold text-slate-800 uppercase tracking-wider text-[10px] text-[#1E3A8A]">Union Dues & References</h4>
                 <div className="space-y-1 text-slate-600">
-                  <p><strong>Practice:</strong> {practiceName}</p>
-                  <p><strong>Years Valid:</strong> {yearsOfExperience} Years Clinical Exp</p>
-                  <p><strong>Practice Base:</strong> {practiceAddress}</p>
                   <p className="mt-2 text-rose-800"><strong>Dues Registered:</strong> ₦{paymentAmount.toLocaleString()} NGN ({paymentMethod})</p>
                   <p className="text-slate-800 truncate"><strong>Ref Slip Code:</strong> {paymentReference}</p>
                 </div>
@@ -632,7 +586,7 @@ export function RegistrationForm({ currentUser, onSuccess, systemFee }: Registra
             <div />
           )}
 
-          {step < 5 ? (
+          {step < 4 ? (
             <button
               type="button"
               onClick={handleNextStep}

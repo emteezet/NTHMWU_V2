@@ -33,9 +33,7 @@ export function PractitionerList({ currentUser, onSelectPractitioner, systemRene
     surname: "",
     phone: "",
     email: "",
-    specialty: "",
-    practiceName: "",
-    practiceAddress: ""
+    rank: ""
   });
 
   // Renewal Overlay State
@@ -101,9 +99,7 @@ export function PractitionerList({ currentUser, onSelectPractitioner, systemRene
       surname: p.surname,
       phone: p.phone,
       email: p.email,
-      specialty: p.specialty,
-      practiceName: p.practiceName,
-      practiceAddress: p.practiceAddress
+      rank: p.rank
     });
   };
 
@@ -179,11 +175,11 @@ export function PractitionerList({ currentUser, onSelectPractitioner, systemRene
       p.surname.toLowerCase().includes(term) ||
       p.registrationNumber.toLowerCase().includes(term) ||
       p.phone.includes(term) ||
-      p.practiceName.toLowerCase().includes(term);
+      (p.rank && p.rank.toLowerCase().includes(term));
 
     const stateMatches = !filterState || p.state === filterState;
     const statusMatches = !filterStatus || p.status === filterStatus;
-    const specialtyMatches = !filterSpecialty || p.specialty === filterSpecialty;
+    const rankMatches = !filterSpecialty || p.rank === filterSpecialty;
 
     // Agent limits: Non-admin agents can only browse/manage registrations matching their State Covered OR registered by them
     const stateObj = NIGERIAN_STATES.find(s => s.name.toLowerCase() === p.state.toLowerCase());
@@ -194,12 +190,12 @@ export function PractitionerList({ currentUser, onSelectPractitioner, systemRene
          (practitionerStateCode && practitionerStateCode.toUpperCase() === currentUser?.stateCovered.toUpperCase()) ||
          p.state.substring(0, 2).toUpperCase() === currentUser?.stateCovered.toUpperCase());
 
-    return searchMatches && stateMatches && statusMatches && specialtyMatches && agentGeographyMatch;
+    return searchMatches && stateMatches && statusMatches && rankMatches && agentGeographyMatch;
   });
 
   // Extract listing of registered states and specialties dynamically
   const existingStates = Array.from(new Set(practitioners.map(p => p.state)));
-  const existingSpecialties = Array.from(new Set(practitioners.map(p => p.specialty)));
+  const existingRanks = Array.from(new Set(practitioners.map(p => p.rank)));
 
   const getStatusBadgeClass = (status: MembershipStatus) => {
     switch (status) {
@@ -281,9 +277,9 @@ export function PractitionerList({ currentUser, onSelectPractitioner, systemRene
             className="border border-slate-300 p-1.5 rounded-lg outline-none"
             id="sel-filter-specialty"
           >
-            <option value="">-- All Specialties --</option>
-            {existingSpecialties.map(spec => (
-              <option key={spec} value={spec}>{spec}</option>
+            <option value="">-- All Ranks --</option>
+            {existingRanks.map(rank => (
+              <option key={rank} value={rank}>{rank}</option>
             ))}
           </select>
 
@@ -308,7 +304,7 @@ export function PractitionerList({ currentUser, onSelectPractitioner, systemRene
                   <th className="p-3 font-semibold">Avatar</th>
                   <th className="p-3 font-semibold">Reg Number</th>
                   <th className="p-3 font-semibold">Practitioner Name</th>
-                  <th className="p-3 font-semibold">Specialization</th>
+                  <th className="p-3 font-semibold">Rank / Title</th>
                   <th className="p-3 font-semibold">Origin Geography</th>
                   <th className="p-3 font-semibold">Expire Suffix</th>
                   <th className="p-3 font-semibold">Security Clearance</th>
@@ -341,10 +337,9 @@ export function PractitionerList({ currentUser, onSelectPractitioner, systemRene
                       <span className="block text-[10px] text-slate-400 font-normal mt-0.5">{p.phone}</span>
                     </td>
 
-                    {/* Specialty */}
+                    {/* Rank */}
                     <td className="p-3 font-medium text-slate-700">
-                      {p.specialty}
-                      <span className="block text-[9px] text-slate-400 font-mono mt-0.5">{p.practiceName}</span>
+                      {p.rank}
                     </td>
 
                     {/* Origin geographic references */}
@@ -492,33 +487,12 @@ export function PractitionerList({ currentUser, onSelectPractitioner, systemRene
               </div>
 
               <div>
-                <label className="block text-slate-600 font-bold mb-1">Clinic specialty Certification</label>
+                <label className="block text-slate-600 font-bold mb-1">Rank / Title</label>
                 <input 
                   type="text"
-                  value={editForm.specialty}
-                  onChange={(e) => setEditForm({...editForm, specialty: e.target.value})}
+                  value={editForm.rank}
+                  onChange={(e) => setEditForm({...editForm, rank: e.target.value})}
                   className="w-full border border-slate-350 p-2 rounded-lg"
-                  required
-                />
-              </div>
-
-              <div>
-                <label className="block text-slate-600 font-bold mb-1">Practice Care Complex name</label>
-                <input 
-                  type="text" 
-                  value={editForm.practiceName}
-                  onChange={(e) => setEditForm({...editForm, practiceName: e.target.value})}
-                  className="w-full border border-slate-350 p-2 rounded-lg"
-                  required
-                />
-              </div>
-
-              <div>
-                <label className="block text-slate-600 font-bold mb-1">Physical base coordinates address</label>
-                <textarea 
-                  value={editForm.practiceAddress}
-                  onChange={(e) => setEditForm({...editForm, practiceAddress: e.target.value})}
-                  className="w-full border border-slate-350 p-2 rounded-lg min-h-[60px]"
                   required
                 />
               </div>

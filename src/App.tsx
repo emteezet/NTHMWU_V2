@@ -305,7 +305,7 @@ export default function App() {
               </div>
  
               <div className="space-y-1">
-                <label className="block text-slate-600 font-bold" id="lbl-pwd">Account Secure Cipher</label>
+                <label className="block text-slate-600 font-bold" id="lbl-pwd">Password</label>
                 <input 
                   type="password" 
                   value={passwordInput}

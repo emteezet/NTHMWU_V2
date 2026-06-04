@@ -214,18 +214,13 @@ export function PublicVerify({ initialRegNum = "", onBackToPortal }: PublicVerif
               </div>
 
               <div>
-                <label className="block text-[10px] text-slate-500 uppercase font-bold tracking-wider mb-0.5">Assigned Specialty</label>
-                <p className="text-sm font-semibold text-white">{practitioner.specialty}</p>
+                <label className="block text-[10px] text-slate-500 uppercase font-bold tracking-wider mb-0.5">Title / Rank</label>
+                <p className="text-sm font-semibold text-white">{practitioner.rank}</p>
               </div>
 
               <div>
                 <label className="block text-[10px] text-slate-500 uppercase font-bold tracking-wider mb-0.5">State of Practice</label>
                 <p className="text-sm font-semibold text-white">{practitioner.state} State ({practitioner.lga} LGA)</p>
-              </div>
-
-              <div>
-                <label className="block text-[10px] text-slate-500 uppercase font-bold tracking-wider mb-0.5">Healthcare Practice Comp</label>
-                <p className="text-sm font-semibold text-white truncate">{practitioner.practiceName}</p>
               </div>
 
               <div>
@@ -239,8 +234,8 @@ export function PublicVerify({ initialRegNum = "", onBackToPortal }: PublicVerif
               </div>
 
               <div className="sm:col-span-2 border-t border-white/5 pt-3">
-                <label className="block text-[10px] text-slate-500 uppercase font-bold tracking-wider mb-0.5">Practice Physical Address</label>
-                <p className="text-xs text-slate-400 italic font-medium leading-relaxed">{practitioner.practiceAddress}</p>
+                <label className="block text-[10px] text-slate-500 uppercase font-bold tracking-wider mb-0.5">Resident Location</label>
+                <p className="text-xs text-slate-400 italic font-medium leading-relaxed">{practitioner.residentialAddress}</p>
               </div>
             </div>
 
